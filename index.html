@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التنين الخرافي المتتبع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            overflow: hidden;
+            cursor: none;
+            position: relative;
+        }
+
+        /* خلفية النجوم */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* التنين الرئيسي */
+        .dragon {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            z-index: 1000;
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+            transform-origin: center;
+        }
+
+        /* رأس التنين */
+        .dragon-head {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            left: 50%;
+            top: 20%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 50%, #ffa726 100%);
+            border-radius: 30px 30px 20px 20px;
+            box-shadow: 
+                inset 0 -10px 20px rgba(0,0,0,0.3),
+                0 0 30px rgba(255, 107, 53, 0.6);
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* عيون التنين */
+        .dragon-eye {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 70%, #e65100 100%);
+            border-radius: 50%;
+            top: 25%;
+            box-shadow: 
+                inset 0 -4px 8px rgba(0,0,0,0.4),
+                0 0 15px rgba(255, 235, 59, 0.8);
+            animation: blink 4s infinite;
+        }
+
+        .dragon-eye.left { left: 20%; }
+        .dragon-eye.right { right: 20%; }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        /* أنف التنين */
+        .dragon-nose {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: linear-gradient(135deg, #bf360c 0%, #ff5722 100%);
+            border-radius: 50%;
+            left: 50%;
+            top: 45%;
+            transform: translateX(-50%);
+            box-shadow: inset 0 -2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* فم التنين */
+        .dragon-mouth {
+            position: absolute;
+            width: 20px;
+            height: 8px;
+            background: #d32f2f;
+            border-radius: 0 0 10px 10px;
+            left: 50%;
+            top: 60%;
+            transform: translateX(-50%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* قرون التنين */
+        .dragon-horn {
+            position: absolute;
+            width: 8px;
+            height: 20px;
+            background: linear-gradient(135deg, #795548 0%, #a1887f  50%, #d7ccc8 100%);
+            border-radius: 4px 4px 0 0;
+            top: -15px;
+            box-shadow: 0 0 10px rgba(121, 85, 72, 0.5);
+            animation: hornGlow 3s ease-in-out infinite alternate;
+        }
+
+        .dragon-horn.left { left: 25%; transform: rotate(-10deg); }
+        .dragon-horn.right { right: 25%; transform: rotate(10deg); }
+
+        @keyframes hornGlow {
+            0% { box-shadow: 0 0 10px rgba(121, 85, 72, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(215, 204, 200, 0.8); }
+        }
+
+        /* جسم التنين */
+        .dragon-body {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            left: 50%;
+            top: 60%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff7043 0%, #ff8a65 50%, #ffab91 100%);
+            border-radius: 20px;
+            box-shadow: 
+                inset 0 -10px 20px rgba(0,0,0,0.2),
+                0 0 25px rgba(255, 112, 67, 0.4);
+        }
+
+        /* أجنحة التنين */
+        .dragon-wing {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            top: 30%;
+            background: linear-gradient(135deg, #8e24aa 0%, #ba68c8 50%, #e1bee7 100%);
+            border-radius: 25px 5px 40px 5px;
+            box-shadow: 
+                0 0 20px rgba(142, 36, 170, 0.6),
+                inset 0 -10px 20px rgba(0,0,0,0.3);
+            animation: wingFlap 1.5s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        .dragon-wing.left {
+            left: -30px;
+            transform: rotate(-20deg);
+        }
+
+        .dragon-wing.right {
+            right: -30px;
+            transform: rotate(20deg) scaleX(-1);
+        }
+
+        @keyframes wingFlap {
+            0%, 100% { transform: rotate(-20deg) scaleY(1); }
+            50% { transform: rotate(-35deg) scaleY(0.8); }
+        }
+
+        .dragon-wing.right {
+            animation-name: wingFlapRight;
+        }
+
+        @keyframes wingFlapRight {
+            0%, 100% { transform: rotate(20deg) scaleX(-1) scaleY(1); }
+            50% { transform: rotate(35deg) scaleX(-1) scaleY(0.8); }
+        }
+
+        /* ذيل التنين */
+        .dragon-tail {
+            position: absolute;
+            width: 15px;
+            height: 40px;
+            left: 50%;
+            top: 90%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #ff8a65 0%, #ffab91 50%, #ffccbc 100%);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 0 15px rgba(255, 138, 101, 0.4);
+            animation: tailWag 2s ease-in-out infinite;
+            transform-origin: top center;
+        }
+
+        @keyframes tailWag {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(10deg); }
+            75% { transform: translateX(-50%) rotate(-10deg); }
+        }
+
+        /* جزيئات سحرية */
+        .magic-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #e91e63 0%, #f8bbd9 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 3s linear infinite;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.8);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0);
+            }
+        }
+
+        /* تأثير الهالة */
+        .dragon-aura {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 40%, rgba(255, 107, 53, 0.1) 60%, rgba(142, 36, 170, 0.2) 80%, transparent 100%);
+            animation: auraGlow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes auraGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        /* مؤشر مخصص */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ff6b35;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+        }
+
+        /* رسالة ترحيب */
+        .welcome-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            z-index: 100;
+            animation: fadeInOut 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية النجوم -->
+    <div class="stars"></div>
+
+    <!-- رسالة ترحيب -->
+    <div class="welcome-message">حرك الماوس لترى التنين الخرافي يتبعك!</div>
+
+    <!-- مؤشر مخصص -->
+    <div class="custom-cursor"></div>
+
+    <!-- التنين الخرافي -->
+    <div class="dragon">
+        <!-- هالة التنين -->
+        <div class="dragon-aura"></div>
+        
+        <!-- رأس التنين -->
+        <div class="dragon-head">
+            <div class="dragon-eye left"></div>
+            <div class="dragon-eye right"></div>
+            <div class="dragon-nose"></div>
+            <div class="dragon-mouth"></div>
+            <div class="dragon-horn left"></div>
+            <div class="dragon-horn right"></div>
+        </div>
+
+        <!-- جسم التنين -->
+        <div class="dragon-body"></div>
+
+        <!-- أجنحة التنين -->
+        <div class="dragon-wing left"></div>
+        <div class="dragon-wing right"></div>
+
+        <!-- ذيل التنين -->
+        <div class="dragon-tail"></div>
+    </div>
+
+    <script>
+        // متغيرات التتبع
+        let mouseX = 0, mouseY = 0;
+        let dragonX = 0, dragonY = 0;
+        const dragon = document.querySelector('.dragon');
+        const cursor = document.querySelector('.custom-cursor');
+        const stars = document.querySelector('.stars');
+        
+        // إنشاء النجوم
+        function createStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                stars.appendChild(star);
+            }
+        }
+
+        // إنشاء الجزيئات السحرية
+        function createMagicParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'magic-particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 3000);
+        }
+
+        // تحديث موقع التنين
+        function updateDragonPosition() {
+            const speed = 0.05;
+            dragonX += (mouseX - dragonX) * speed;
+            dragonY += (mouseY - dragonY) * speed;
+
+            // حساب الزاوية لتوجيه التنين
+            const angle = Math.atan2(mouseY - dragonY, mouseX - dragonX) * 180 / Math.PI;
+            
+            dragon.style.left = dragonX - 60 + 'px';
+            dragon.style.top = dragonY - 60 + 'px';
+            dragon.style.transform = `rotate(${angle + 90}deg)`;
+
+            // إنشاء جزيئات سحرية عشوائية
+            if (Math.random() < 0.03) {
+                createMagicParticle(
+                    dragonX + (Math.random() - 0.5) * 100,
+                    dragonY + (Math.random() - 0.5) * 100
+                );
+            }
+
+            requestAnimationFrame(updateDragonPosition);
+        }
+
+        // تتبع حركة الماوس
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // تحديث المؤشر المخصص
+            cursor.style.left = mouseX - 10 + 'px';
+            cursor.style.top = mouseY - 10 + 'px';
+        });
+
+        // تأثير النقر
+        document.addEventListener('click', (e) => {
+            // إنشاء انفجار من الجزيئات السحرية
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createMagicParticle(
+                        e.clientX + (Math.random() - 0.5) * 50,
+                        e.clientY + (Math.random() - 0.5) * 50
+                    );
+                }, i * 50);
+            }
+
+            // تأثير على المؤشر
+            cursor.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                cursor.style.transform = 'scale(1)';
+            }, 200);
+        });
+
+        // تهيئة
+        createStars();
+        updateDragonPosition();
+
+        // موقع ابتدائي للتنين
+        dragonX = window.innerWidth / 2;
+        dragonY = window.innerHeight / 2;
+    </script>
+</body>
+</html>
